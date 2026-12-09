@@ -24,7 +24,7 @@ export async function createInvoicePdf(invoice, reference) {
     documentPdf.setProperties({ title: `Trip B Varakala bill ${reference}`, author: 'Trip B Varakala' });
     documentPdf.addImage(canvas, 'PNG', x, margin, width, height, undefined, 'FAST');
 
-    const paymentLink = copy.querySelector('.invoice-payment-link');
+    const paymentLink = copy.querySelector('[data-pdf-payment-url]');
     if (paymentLink) {
       const invoiceBox = copy.getBoundingClientRect();
       const linkBox = paymentLink.getBoundingClientRect();
@@ -34,7 +34,7 @@ export async function createInvoicePdf(invoice, reference) {
         margin + (linkBox.top - invoiceBox.top) * scale,
         linkBox.width * scale,
         linkBox.height * scale,
-        { url: paymentLink.href },
+        { url: paymentLink.dataset.pdfPaymentUrl },
       );
     }
 

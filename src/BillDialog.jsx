@@ -1,7 +1,7 @@
 import React, { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { ArrowDownToLine, Check, ChevronDown, MessageCircle, Plus, Trash2, X } from 'lucide-react';
 import { amount, billDate, billMessage, lineDetails, money, newReference, services, total, whatsappUrl } from './billing';
-import { billPayment } from './payment';
+import { billPayment, paymentPageUrl } from './payment';
 import placeholderQr from './assets/payment-qr-placeholder.png';
 
 export function Dialog({ title, children, onClose, wide = false }) {
@@ -242,12 +242,14 @@ function Invoice({ bill, invoiceRef, sample }) {
     </table>
     <div className="invoice-total"><span>Total (INR)</span><strong>{money(billTotal)}</strong></div>
     {bill.status !== 'paid' && billTotal > 0 && <div className="invoice-payment">
-      {payment ? <a className="invoice-payment-link" href={payment.url} aria-label={`Pay ${money(billTotal)} with Google Pay`}>
+      {payment ? <a className="invoice-payment-link" href={payment.url}
+        data-pdf-payment-url={paymentPageUrl(payment, window.location.origin)}
+        aria-label={`Pay ${money(billTotal)} with Google Pay`}>
         <img src={payment.qrImage} width="112" height="112" alt="UPI payment QR code" />
       </a> : <img src={placeholderQr} width="112" height="112" alt="Sample Google Pay QR code" />}
       <div>
         <strong>Google Pay</strong>
-        <p>{payment ? 'Tap to open Google Pay or scan the QR to pay.' : 'Temporary QR code. Payments are unavailable.'}</p>
+        <p>{payment ? 'Tap or scan the QR to pay.' : 'Temporary QR code. Payments are unavailable.'}</p>
       </div>
     </div>}
     <div className="invoice-footer">Thank you for choosing Trip B Varakala.</div>

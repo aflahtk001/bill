@@ -20,7 +20,7 @@ Open the bill to download the branded PDF. Select **WhatsApp** to share the PDF 
 
 ## Set up the Google Pay QR code
 
-Set `VITE_GOOGLE_PAY_UPI_ID` to your merchant UPI ID in `.env.local` and rebuild the app. Set `VITE_GOOGLE_PAY_NAME` if your registered payee name differs from Trip B Varakala. Bills with a balance then show a UPI QR with the bill total prefilled. Tap it to open Google Pay on a supported phone or scan it from a UPI app. The downloaded PDF supports both options when the viewer allows app links. The sample bill uses a temporary QR.
+Set `VITE_GOOGLE_PAY_UPI_ID` to your merchant UPI ID in `.env.local` and rebuild the app. Set `VITE_GOOGLE_PAY_NAME` if your registered payee name differs from Trip B Varakala. Bills with a balance then show a UPI QR with the bill total prefilled. In the app, tap the QR to open Google Pay. In the downloaded PDF, tap it to open the hosted payment page, then choose **Open Google Pay**. You can also scan either QR from a UPI app. Download PDFs from the hosted app before sharing so the payment page is reachable by recipients. The sample bill uses a temporary QR.
 
 ## Enable Supabase
 

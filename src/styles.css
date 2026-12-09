@@ -257,6 +257,11 @@ svg { flex: none; }
 .invoice-payment img { display: block; flex: 0 0 auto; object-fit: contain; image-rendering: pixelated; background: #fff; }
 .invoice-payment strong { font-size: 13px; }
 .invoice-payment p { margin-top: 4px; color: #536a83; font-size: 11px; }
+.payment-page { min-height: 100dvh; display: grid; place-items: center; padding: 20px; background: #eef3f9; }
+.payment-card { display: grid; justify-items: center; gap: 14px; width: min(100%, 400px); padding: 28px 24px; border-radius: 12px; background: #fff; color: #142b45; text-align: center; }
+.payment-card h1 { font-size: 25px; }
+.payment-card p { color: #536a83; font-size: 13px; overflow-wrap: anywhere; }
+.payment-card .button { width: 100%; justify-content: center; }
 .invoice-footer { text-align: center; color: #526b83; font-size: 11px; padding-top: 17px; }
 .pdf-frame { position: fixed; left: -10000px; top: 0; width: 650px; pointer-events: none; }
 .pdf-frame .invoice { border-radius: 0; padding: 34px 41px; }
